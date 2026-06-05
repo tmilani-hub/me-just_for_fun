@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --color-text: rgba(33, 33, 33, 1);
+    --color-background: rgba(242, 242, 242, 1);
+    --color-background-hover: rgba(200, 200, 200, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Roboto", sans-serif;
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: 34px;
+    font-weight: 700;
+    /*   title   */
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    /*   little title   */
+}
+
+h3 {
+    font-size: 20px;
+    font-weight: 500;
+    /*   variable   */
+}
+
+h4 {
+    font-size: 18px;
+    font-weight: 500;
+    /*   content only in console_content and view_content !!!!!! ## in other sections its just a h4   */
+}
+
+h5 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    /*   error balise   */
+}
+
+p {
+    font-size: 14px;
+    font-weight: 500;
+    /*   other   */
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+}
+
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background-color: var(--color-background);
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: stretch;
+    gap: 12px;
+}
+
+#view {
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px;
+}
+
+.console_content {
+    border: 2px solid rgba(0, 0, 0, 1);
+    border-radius: 8px;
+    background-color: var(--color-background);
+    padding: 16px;
+}
+
+.view_content {
+    border: 2px solid rgba(0, 0, 0, 1);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+#form_land {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    justify-items: center;
+    align-items: center;
+    gap: 28px;
+}
+
+#form_land form {
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--color-background);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    gap: 12px;
+}
+
+
+#form_land form button[type="submit"] {
+    position: absolute;
+    bottom: calc(0px - 18px);
+    left: calc(50% - 30px);
+    border: 1px solid rgba(0, 0, 0, 1);
+    border-radius: 4px;
+    background-color: var(--color-background);
+    padding: 4px 8px;
+}
+
+#form_land form button[type="submit"]:hover {
+    background-color: var(--color-background-hover);
+}
+
+#form_land form button[type="submit"]:active {
+    border-color: rgba(255, 255, 255, 1);
+}
+
+footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 12px;
+    background-color: var(--color-background);
+    text-align: center;
+    margin-top: 28px;
+}
+
+.nav_a {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav_a a {
+    text-decoration: none;
+    color: rgb(0, 66, 190);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background-color: rgba(102, 102, 102, 1);
+    font-weight: 600;
+}
+
+@media screen and (min-width: 720px) {
+
+    header,
+    footer {
+        padding: 20px 16px;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+
+    header,
+    footer {
+        padding: 20px;
+    }
+}
