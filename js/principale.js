@@ -1,6 +1,37 @@
+const all_param = [
+    fun_test_need,
+    multiply_need,
+    divide_need,
+    plus_need
+];
+const all_name = [
+    fun_test_name,
+    multiply_name,
+    divide_name,
+    plus_name
+];
+const all_name_function = [
+    fun_test_name_function,
+    multiply_name_function,
+    divide_name_function,
+    plus_name_function
+];
 
+function page_initialization(tab_off_all_param, tab_off_all_name, tab_off_all_name_function) {
+    let count = 0;
+    if (!(tab_off_all_param.length === tab_off_all_name.length && tab_off_all_name.length === tab_off_all_name_function.length)) {
+        count = "critical error: lengths of input arrays do not match";
+        return count;
+    }
+    for (let i = 0; i < tab_off_all_param.length; i++) {
+        const form = create_form(tab_off_all_param[i], tab_off_all_name[i], tab_off_all_name_function[i]);
+        $form_land.appendChild(form);
+        count++;
+    }
+    return count;
+}
 
-/*   name is always type + input index   */
+/*   name is always name + input index   */
 function create_form(tab_param, form_name, function_to_call) {
     /*  tab_param is an array of objects for creating form inputs  */
     /*  form_name is the name of the form  */
@@ -12,66 +43,70 @@ function create_form(tab_param, form_name, function_to_call) {
     btn.textContent = "Submit";
     h4.textContent = form_name;
     form.appendChild(h4);
-
     let tab_name = [];
     for (let i = 0; i < tab_param.length; i++) {
         const input = document.createElement("input");
         input.type = tab_param[i].type;
-        input.name = tab_param[i].name;
+        input.name = tab_param[i].name + i;
         if (tab_param[i].hover) {
             input.placeholder = tab_param[i].hover;
         }
+        input.required = true;
+
         form.appendChild(input);
-        tab_name.push(input.type + i);
+        tab_name.push(input.name);
     }
     form.appendChild(btn);
     form.addEventListener("submit", (e) => {
         e.preventDefault();
         const Fdata = new FormData(form);
-        let data = [];
+        const data = [];
+
         for (let i = 0; i < tab_name.length; i++) {
             data.push(Fdata.get(tab_name[i]));
         }
-        function_to_call(data);
+        const result = function_to_call(data);
+        display_result(result.result, result.step);
     });
     return form;
 }
 
-function page_initialization(tab_off_all_param, tab_off_all_name, tab_off_all_name_function) {
-    let count = 0;
-    if (!(tab_off_all_param.length === tab_off_all_name.length && tab_off_all_name.length === tab_off_all_name_function.length)) {
-        count = "critical error: lengths of input arrays do not match";
-        return count;
+function display_result(result, steps) {
+    for (let i = 0; i < steps.length; i++) {
+        const text_size = steps[i].split(" ")[0];
+        $console_content.innerHTML += `<${text_size}>${steps[i].slice(text_size.length + 1)}</${text_size}>`;
     }
-    for (let i = 0; i < tab_off_all_param.length; i++) {
-        const form = create_form(tab_off_all_param[i].params, tab_off_all_name[i], tab_off_all_name_function[i]);
-        $form_land.appendChild(form);
-        count++;
-    }
-    return count;
+    $view_content.innerHTML += `<h3>Result: ${result}</h3>`;
 }
 
+function switch_light(light_on) {
+    if (light_on) {
+        document.documentElement.classList.add("theme-black");
+    } else {
+        document.documentElement.classList.remove("theme-black");
+    }
+}
 
-/*
-const $ = document.querySelector("");
-*/
+const $console_content = document.getElementById("console_content");
+const $view_content = document.getElementById("view_content");
+const $form_land = document.getElementById("form_land");
+const $reset_button = document.getElementById("reset_button");
+const $light_button = document.getElementById("light_button");
 
-const $console_content = document.querySelector("#console_content");
-const $view_content = document.querySelector("#view_content");
-const $form_land = document.querySelector("#form_land");
+let light_on = true;
 
-/*   \/ !!!  test zone !!! \/   */
+$reset_button.addEventListener("click", () => {
+    $console_content.innerHTML = `<h3 class="absolut_title">Console</h3>`;
+    $view_content.innerHTML = `<h3 class="absolut_title">View</h3>`;
+});
+
+$light_button.addEventListener("click", () => {
+    switch_light(light_on);
+    light_on = !light_on;
+    $light_button.textContent = light_on ? "light on" : "light off";
+});
 
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Hello, World! " + document.location);
-    $form_land.appendChild(create_form(fun_test_need, "test", fun_test));
+    page_initialization(all_param, all_name, all_name_function);
 });
-
-/*
-for next time:
-    finish the page_initialization (test it and make it work),
-    create the function to display the result of the FUN function,
-    create the function to display the different stage of the FUN function,
-
-    and make FUN !!!!
-*/

@@ -4,6 +4,16 @@
     --color-text: rgba(33, 33, 33, 1);
     --color-background: rgba(242, 242, 242, 1);
     --color-background-hover: rgba(200, 200, 200, 1);
+    --color-border: rgba(0, 0, 0, 1);
+    --body-background: rgba(250, 250, 250, 1);
+}
+
+:root.theme-black {
+    --color-text: rgba(255, 255, 255, 1);
+    --color-background: rgba(33, 33, 33, 1);
+    --color-background-hover: rgba(66, 66, 66, 1);
+    --color-border: rgba(255, 255, 255, 1);
+    --body-background: rgba(15, 15, 15, 1);
 }
 
 * {
@@ -51,12 +61,33 @@ p {
     /*   other   */
 }
 
+button {
+    width: max-content;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+button:hover {
+    background-color: var(--color-background-hover);
+}
+
+.flex {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: stretch;
+    background-color: var(--body-background);
 }
 
 header {
@@ -87,16 +118,22 @@ main {
 }
 
 .console_content {
-    border: 2px solid rgba(0, 0, 0, 1);
+    border: 2px solid var(--color-border);
     border-radius: 8px;
     background-color: var(--color-background);
     padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    position: relative;
 }
 
 .view_content {
-    border: 2px solid rgba(0, 0, 0, 1);
+    border: 2px solid var(--color-border);
     border-radius: 8px;
     padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    position: relative;
 }
 
 #form_land {
@@ -119,12 +156,11 @@ main {
     gap: 12px;
 }
 
-
 #form_land form button[type="submit"] {
     position: absolute;
     bottom: calc(0px - 18px);
     left: calc(50% - 30px);
-    border: 1px solid rgba(0, 0, 0, 1);
+    border: 1px solid var(--color-border);
     border-radius: 4px;
     background-color: var(--color-background);
     padding: 4px 8px;
@@ -135,7 +171,7 @@ main {
 }
 
 #form_land form button[type="submit"]:active {
-    border-color: rgba(255, 255, 255, 1);
+    border-color: var(--color-border);
 }
 
 footer {
@@ -159,10 +195,22 @@ footer {
 .nav_a a {
     text-decoration: none;
     color: rgb(0, 66, 190);
-    padding: 3px 8px;
-    border-radius: 999px;
-    background-color: rgba(102, 102, 102, 1);
     font-weight: 600;
+}
+
+.nav_a a:hover {
+    text-decoration: underline;
+}
+
+.absolut_title {
+    position: absolute;
+    top: calc(50% - 12px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: var(--color-text);
+    opacity: 0.6;
+    z-index: 0;
 }
 
 @media screen and (min-width: 720px) {
