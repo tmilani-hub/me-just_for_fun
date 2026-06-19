@@ -81,6 +81,10 @@ button:hover {
     align-items: center;
 }
 
+.row {
+    flex-direction: row !important;
+}
+
 body {
     min-height: 100vh;
     display: flex;
@@ -117,14 +121,14 @@ main {
     padding: 14px;
 }
 
-.console_content {
+.type_code {
     border: 2px solid var(--color-border);
     border-radius: 8px;
     background-color: var(--color-background);
     padding: 16px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     position: relative;
+    width: 50%;
+    resize: vertical;
 }
 
 .view_content {
@@ -134,6 +138,7 @@ main {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     position: relative;
+    width: 50%;
 }
 
 #form_land {

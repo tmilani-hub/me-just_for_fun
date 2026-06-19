@@ -66,16 +66,12 @@ function create_form(tab_param, form_name, function_to_call) {
             data.push(Fdata.get(tab_name[i]));
         }
         const result = function_to_call(data);
-        display_result(result.result, result.step);
+        display_result(result);
     });
     return form;
 }
 
-function display_result(result, steps) {
-    for (let i = 0; i < steps.length; i++) {
-        const text_size = steps[i].split(" ")[0];
-        $console_content.innerHTML += `<${text_size}>${steps[i].slice(text_size.length + 1)}</${text_size}>`;
-    }
+function display_result(result) {
     $view_content.innerHTML += `<h3>Result: ${result}</h3>`;
 }
 
@@ -87,23 +83,47 @@ function switch_light(light_on) {
     }
 }
 
-const $console_content = document.getElementById("console_content");
+const $type_code = document.getElementById("type_code");
 const $view_content = document.getElementById("view_content");
 const $form_land = document.getElementById("form_land");
 const $reset_button = document.getElementById("reset_button");
 const $light_button = document.getElementById("light_button");
+const $add_button = document.getElementById("add_button");
 
 let light_on = true;
 
 $reset_button.addEventListener("click", () => {
-    $console_content.innerHTML = `<h3 class="absolut_title">Console</h3>`;
-    $view_content.innerHTML = `<h3 class="absolut_title">View</h3>`;
+    $type_code.value = "";
+    $view_content.innerHTML = `<h3 class="absolut_title">View result</h3>`;
 });
 
 $light_button.addEventListener("click", () => {
     switch_light(light_on);
     light_on = !light_on;
     $light_button.textContent = light_on ? "light on" : "light off";
+});
+
+$add_button.addEventListener("click", () => {
+    /*   20% finished   */
+
+    
+    const code_line = $type_code.value.split('\n').filter(line => line.trim() !== '');
+    console.log(code_line);
+    let data_need = []
+    for (const line of code_line) {
+        for (let i = 0; i < line.length; i++) {
+            if (line[i] === '/' && line[i + 1] === '*') {
+                // Extract data types from comment
+                const comment = line.substring(i + 2, line.indexOf('*/', i + 2));
+                const [type1, type2] = comment.split(',').map(t => t.trim());
+                data_need.push([type1, type2]);
+            }
+        }
+    }
+    const function_to_call = new Function("return " + code_line);
+    const data = [10, 2]; // Example data
+    const result = function_to_call()(data);
+    display_result(result);
 });
 
 document.addEventListener("DOMContentLoaded", () => {
